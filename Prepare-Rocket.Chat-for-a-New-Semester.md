@@ -1,0 +1,14 @@
+# Step 0: Email people to let them to know that they should download their data (if they want to)
+
+This operation, should it fail, can delete all data for the previous semester. Hopefully people are using Rocket.Chat, and if they are they might have attachment to the messages they sent. They will be rightfully angry if you delete this without letting them know it will be gone.
+
+# Step 1: Back-up the database
+
+Hopefully this will automatically happen at some point. But you probably want to do a manual backup right before you start deleting data. To do this:
+### Log into the mongo container
+`docker exec --user root -ti rocketchat /bin/bash --login`
+
+### Log into the mongo shell in the mongo container 
+`mongo`
+
+### TODO: The actual backup and nuke process
