@@ -8,7 +8,10 @@ Hopefully this will automatically happen at some point. But you probably want to
 ### Log into the mongo container
 `docker exec --user root -ti rocketchat /bin/bash --login`
 
+### Create the backup
+`mongodump --host localhost --db rocketchat`
+
+# Step 2: Delete all messages and user in database
+
 ### Log into the mongo shell in the mongo container 
 `mongo`
-
-### TODO: The actual backup and nuke process
