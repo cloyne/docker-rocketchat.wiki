@@ -22,6 +22,17 @@ Go to Administration->Rooms and delete each room individually (don't do from dat
 ### Switch to rocketchat db
 `use rocketchat`
 
-### Delete rooms (and the messages inside)
-`db.rocketchat_room.remove({})`
+### Delete users (that aren't admins)
+`db.users.remove({roles: {$ne: "admin"}})`
+(Don't exit shell yet)
 
+# Step 3: Make all the new users
+
+### Import people from csv (made from user email list)
+TODO: Ask Ellie how to do this
+
+### Make users active
+`db.users.updateMany({active: false}, {$set: {active: true}})`
+
+# Step 4: Promote Rocket.Chat
+Help people install it, and push it at the first few councils and orientations.
