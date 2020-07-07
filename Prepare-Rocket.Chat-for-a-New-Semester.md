@@ -40,5 +40,10 @@ Use the house list spreadsheet to generate usernames and .csv files.
 ### Make users active
 `db.users.updateMany({active: false}, {$set: {active: true}})`
 
-# Step 4: Promote Rocket.Chat
+# Step 4: Update Zapier
+
+1. In Administration under Users, rename rocket.cat to clobot
+2. Log into [Zapier](https://zapier.com/app/zaps) and update any broken Zaps.
+
+# Step 5: Promote Rocket.Chat
 Help people install it, and push it at the first few councils and orientations.
