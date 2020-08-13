@@ -31,11 +31,20 @@ Go to Administration->Rooms and delete each room individually (don't do from dat
 ### Import people from csv (made from user email list)
 Use the house list spreadsheet to generate usernames and .csv files.
 
-1. create a new folder for the root of the zip file to upload
-2. creat an empty folder for each channel to be created
-3. save users.csv and channels.csv according to [this format](https://docs.rocket.chat/guides/administrator-guides/import/csv) from the google sheet
-4. zip them together with `zip your-folder-name`
-5. use the import csv tool in the rocketchat admin panel to import
+On your local machine:
+
+1. create a new folder for the root of the zip file to upload, e.g.
+```bash
+mkdir rc_import
+cd rc_import
+```
+2. create an empty folder inside the main folder for each channel to be created. The list of channels is in the google sheet under the rocketchat tab.
+3. save users.csv and channels.csv according to [this format](https://docs.rocket.chat/guides/administrator-guides/import/csv) from the google sheet columns highlighted in yellow.
+4. zip them together with
+```bash
+zip your-folder-name *
+```
+5. use the import csv tool in the rocketchat admin panel to import. Be sure to set import type to csv.
 
 ### Make users active
 `db.users.updateMany({active: false}, {$set: {active: true}})`
