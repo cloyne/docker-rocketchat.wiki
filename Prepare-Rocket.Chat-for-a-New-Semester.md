@@ -6,7 +6,7 @@ This operation, should it fail, can delete all data for the previous semester. H
 
 Hopefully this will automatically happen at some point. But you probably want to do a manual backup right before you start deleting data. To do this:
 ### Log into the mongo container
-`docker exec --user root -ti rocketchat /bin/bash --login`
+`docker exec --user root -ti mongo /bin/bash --login`
 
 ### Create the backup
 `mongodump --host localhost --db rocketchat`
